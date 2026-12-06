@@ -8,7 +8,7 @@
   #define MyOutputName "ClickForge-Setup-x64"
 #endif
 #ifndef MyAppVersion
-  #define MyAppVersion "0.2.20"
+  #define MyAppVersion "0.2.21"
 #endif
 #define MyAppPublisher "ClickForge"
 #ifndef PublishDir

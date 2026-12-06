@@ -35,7 +35,8 @@ public sealed class ClickSettings : ObservableObject
     public int HoldDurationMs { get => _holdDurationMs; set => Set(ref _holdDurationMs, Math.Clamp(value, 1, 60_000)); }
     public int X { get => _x; set => Set(ref _x, value); }
     public int Y { get => _y; set => Set(ref _y, value); }
-    public bool UseRandomInterval { get; set; }
+    private bool _useRandomInterval;
+    public bool UseRandomInterval { get => _useRandomInterval; set => Set(ref _useRandomInterval, value); }
 
     public void Validate()
     {

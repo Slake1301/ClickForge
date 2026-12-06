@@ -24,6 +24,8 @@ public sealed class MainViewModel : ObservableObject
         PauseCommand = new RelayCommand(PauseResume);
         CapturePositionCommand = new AsyncCommand(CapturePositionAsync);
         SaveCommand = new AsyncCommand(SaveAsync);
+        FastSpeedCommand = new RelayCommand(() => SetClickSpeed(1));
+        RegularSpeedCommand = new RelayCommand(() => SetClickSpeed(100));
         StartSequenceCommand = new AsyncCommand(StartSequenceAsync);
         AddStepCommand = new RelayCommand(AddStep);
         RemoveStepCommand = new RelayCommand<MultiClickStep>(RemoveStep);
@@ -47,6 +49,8 @@ public sealed class MainViewModel : ObservableObject
     public ICommand PauseCommand { get; }
     public ICommand CapturePositionCommand { get; }
     public ICommand SaveCommand { get; }
+    public ICommand FastSpeedCommand { get; }
+    public ICommand RegularSpeedCommand { get; }
     public ICommand StartSequenceCommand { get; }
     public ICommand AddStepCommand { get; }
     public ICommand RemoveStepCommand { get; }
@@ -95,6 +99,13 @@ public sealed class MainViewModel : ObservableObject
     public async Task ToggleFromHotkeyAsync() => await StartStopAsync();
     public void PauseFromHotkey() => PauseResume();
     public Task EmergencyStopAsync() { Message = UiText.Get("Экстренная остановка"); return _engine.StopAsync(); }
+
+    private void SetClickSpeed(int intervalMs)
+    {
+        Settings.Clicker.UseRandomInterval = false;
+        Settings.Clicker.HoldDurationMs = 1;
+        Settings.Clicker.IntervalMs = intervalMs;
+    }
 
     private async Task StartStopAsync()
     {

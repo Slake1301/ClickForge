@@ -169,6 +169,8 @@ public static class UiText
         ["ДЕЙСТВИЕ"] = "ACTION",
         ["Тип клика"] = "Click type",
         ["Длительность удержания, мс"] = "Hold duration, ms",
+        ["Быстро · 1 мс"] = "Fast · 1 ms",
+        ["Обычный темп · 100 мс"] = "Regular · 100 ms",
         ["ТАЙМИНГ"] = "TIMING",
         ["Случайный интервал"] = "Random interval",
         ["Максимальная задержка, мс"] = "Maximum delay, ms",
